@@ -58,7 +58,9 @@ ver-major:
 
 .PHONY: gitpush
 gitpush:
-	git push 
+	git tag $(VERSION)
+	git push --tags
+	git push
 
 .PHONY: regpush
 regpush:
