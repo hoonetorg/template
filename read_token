@@ -1,0 +1,2 @@
+read -s APIKEY__QUAY_IO
+export APIKEY__QUAY_IO
