@@ -63,6 +63,14 @@ gitpush:
 	git push
 	git push --tags
 
+.PHONY: gitpushver
+gitpushver: ver
+	git add VERSION
+	git commit -m "version $(NEXT_VERSION_MICRO)" VERSION
+	git tag $(NEXT_VERSION_MICRO)
+	git push
+	git push --tags
+
 .PHONY: regpush
 regpush:
 	curl -X POST https://$(REG)/api/v1/repository -d '{"namespace":"'$(REG_NS)'","repository":"'$(NAME)'","description":"Container image '$(NAME)'","visibility":"public"}' -H 'Authorization: Bearer '$(APIKEY__QUAY_IO)'' -H "Content-Type: application/json"
