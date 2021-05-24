@@ -1,4 +1,4 @@
-FROM docker.io/library/python:3-slim-buster AS template-base
+FROM quay.io/hoocloud/python:3-slim-buster AS template-base
 
 MAINTAINER Holger Fischer <holger.fischer@hoonet.org>
 
