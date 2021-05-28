@@ -20,8 +20,9 @@ data:
     WORKER=pyworker
     RUNNER=gorunner    
   TEMPLATEJSON: |
-    { 'tmpljson1': 
-      { 'tmpljson2': 
-        [ 'a', 'b', 9, 'd']
-      }
+    { "tmpljson1": 
+      { "tmpljson1_1": 
+        [ "a", "b", 9, "d"]
+      },
+      "tmpljson2": "avalue"
     }
