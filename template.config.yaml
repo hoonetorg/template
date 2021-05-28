@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: template-configmap
+data:
+  # property-like keys; each key maps to a simple value
+  template_initial_retries: "3"
+  properties_file_name: "template-interface.properties"
+
+  # file-like keys
+  template.properties: |
+    worker.types=workpy,workgo
+    runner.maximum-threads=5    
+  template-interface.properties: |
+    color.one=purple
+    color.two=yellow
+    allow.textmode=true    
+
+  template-oneword: |
+    WORKER=pyworker
+    RUNNER=gorunner    

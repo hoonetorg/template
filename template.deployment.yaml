@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: Deployment
+metadata:
+  labels:
+    app: template-pod
+  name: template-pod
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: template-pod
+  template:
+    metadata:
+      labels:
+        app: template-pod
+    spec:
+      restartPolicy: Always
+      containers:
+        - image: quay.io/hoocloud/template:latest
+          name: template-ctr
+          #command: ["sleep", "3600"]
+          #args:
+          #- -s
+          env:
+            # Define the environment variable
+            - name: RUNNER_INITIAL_LIVES # Notice that the case is different here
+                                         # from the key name in the ConfigMap.
+              valueFrom:
+                configMapKeyRef:
+                  name: template-configmap           # The ConfigMap this value comes from.
+                  key: template_initial_retries # The key to fetch.
+            - name: PROPERTIES_FILE_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: template-configmap
+                  key: properties_file_name
+          envFrom:
+            - configMapKeyRef:
+                name: template-configmap
+#          volumeMounts:
+#          - name: config
+#            mountPath: "/config"
+#            readOnly: true
+#      volumes:
+#        # You set volumes at the Pod level, then mount them into containers inside that Pod
+#        - name: config
+#          configMap:
+#            # Provide the name of the ConfigMap you want to mount.
+#            name: template-configmap
+#            # An array of keys from the ConfigMap to create as files
+#            items:
+#            - key: "template.properties"
+#              path: "template.properties"
+#            - key: "template-interface.properties"
+#              path: "template-interface.properties"
+
