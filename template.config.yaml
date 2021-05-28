@@ -19,3 +19,9 @@ data:
   template-oneword: |
     WORKER=pyworker
     RUNNER=gorunner    
+  TEMPLATEJSON: |
+    { 'tmpljson1': 
+      { 'tmpljson2': 
+        [ 'a', 'b', 9, 'd']
+      }
+    }
