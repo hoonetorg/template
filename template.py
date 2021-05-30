@@ -10,7 +10,7 @@ def main():
     tmpljson = json.loads(os.environ.get('TEMPLATEJSON'))
 
 
-    while true;
+    while True:
         print('Environment: {}\n\n'.format(json.dumps(dict(**os.environ), indent=4, sort_keys=True)))
         print('Type of tmpljson: {}\n\n'.format(type(tmpljson)))
         print('tmpljson (loaded from env var TEMPLATEJSON): {}\n\n'.format(json.dumps(tmpljson, indent=4, sort_keys=True)))
