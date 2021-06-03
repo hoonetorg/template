@@ -41,6 +41,8 @@ spec:
           - name: config
             mountPath: "/config"
             readOnly: true
+          - name: data
+            mountPath: /data
       volumes:
         # You set volumes at the Pod level, then mount them into containers inside that Pod
         - name: config
@@ -53,4 +55,7 @@ spec:
               path: "template.properties"
             - key: "template-interface.properties"
               path: "template-interface.properties"
+        - name: data
+          persistentVolumeClaim:
+            claimName: template-pvc
 
