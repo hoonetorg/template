@@ -1,1 +1,2 @@
 secretinfo filter=ageencrypt diff=ageencrypt
+secretfile2 filter=ageencrypt diff=ageencrypt
